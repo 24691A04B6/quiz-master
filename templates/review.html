@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}QuizMaster | Answer Review - {{ result.category_name }}{% endblock %}
+
+{% block content %}
+<div class="review-wrapper">
+    <div class="container">
+        <!-- Review Header Card -->
+        <div class="review-header-card">
+            <div class="review-header-info">
+                <h2><i class="fas fa-search"></i> Answer Review: {{ result.category_name }}</h2>
+                <p>Compare your answers with the correct solutions below.</p>
+            </div>
+            <div class="review-score-badge">
+                <span>Score: {{ result.score }} / {{ result.total }} ({{ result.percentage }}%)</span>
+            </div>
+        </div>
+
+        <!-- Questions Breakdown List -->
+        <div class="review-list">
+            {% for item in result.detailed_results %}
+            <div class="review-item-card status-border-{{ item.status }}">
+                <div class="review-item-header">
+                    <span class="review-q-num">Question {{ loop.index }}</span>
+                    {% if item.status == 'correct' %}
+                        <span class="badge badge-correct"><i class="fas fa-check-circle"></i> Correct</span>
+                    {% elif item.status == 'wrong' %}
+                        <span class="badge badge-wrong"><i class="fas fa-times-circle"></i> Incorrect</span>
+                    {% else %}
+                        <span class="badge badge-unanswered"><i class="fas fa-exclamation-circle"></i> Unanswered</span>
+                    {% endif %}
+                </div>
+
+                <h3 class="review-q-text">{{ item.question }}</h3>
+
+                <!-- Options Visualizer -->
+                <div class="review-options-list">
+                    {% for opt in item.options %}
+                        {% set is_user_choice = (opt == item.user_answer) %}
+                        {% set is_correct_choice = (opt == item.correct_answer) %}
+
+                        <div class="review-option-pill 
+                            {% if is_correct_choice %}opt-correct-ans{% endif %} 
+                            {% if is_user_choice and not is_correct_choice %}opt-user-wrong{% endif %}">
+                            <div class="opt-label-group">
+                                <span class="opt-radio-sim">
+                                    {% if is_correct_choice %}
+                                        <i class="fas fa-check"></i>
+                                    {% elif is_user_choice and not is_correct_choice %}
+                                        <i class="fas fa-times"></i>
+                                    {% endif %}
+                                </span>
+                                <span>{{ opt }}</span>
+                            </div>
+
+                            <div class="opt-tags">
+                                {% if is_user_choice %}
+                                    <span class="tag tag-your-choice"><i class="fas fa-user"></i> Your Choice</span>
+                                {% endif %}
+                                {% if is_correct_choice %}
+                                    <span class="tag tag-correct-choice"><i class="fas fa-check-double"></i> Correct Solution</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Answer Summary Box -->
+                <div class="review-summary-box">
+                    <p><strong>Your Answer:</strong> <span class="{% if item.is_correct %}text-success{% else %}text-danger{% endif %}">{{ item.user_answer }}</span></p>
+                    <p><strong>Correct Answer:</strong> <span class="text-success">{{ item.correct_answer }}</span></p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Footer Action Controls -->
+        <div class="review-actions">
+            <a href="{{ url_for('result') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-chart-bar"></i> Back to Result Dashboard
+            </a>
+            <a href="{{ url_for('quiz', category_id=result.category_id) }}" class="btn btn-outline btn-lg">
+                <i class="fas fa-redo"></i> Retake Quiz
+            </a>
+            <a href="{{ url_for('categories') }}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-th-list"></i> Choose Another Category
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

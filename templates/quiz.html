@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}QuizMaster | {{ category.name }} Quiz{% endblock %}
+
+{% block content %}
+<div class="quiz-wrapper">
+    <div class="container">
+        <!-- Quiz Header Bar -->
+        <div class="quiz-header-card">
+            <div class="quiz-meta-left">
+                <a href="{{ url_for('categories') }}" class="btn btn-sm btn-outline btn-back" id="exitQuizBtn">
+                    <i class="fas fa-arrow-left"></i> Exit
+                </a>
+                <div class="quiz-title-info">
+                    <h2><i class="{{ category.icon }}"></i> {{ category.name }}</h2>
+                    <span class="quiz-subtext">Answer all 10 questions to calculate your final score.</span>
+                </div>
+            </div>
+            <div class="quiz-meta-right">
+                <div class="timer-box" id="timerBox">
+                    <i class="fas fa-clock"></i>
+                    <span id="timerDisplay">10:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar & Indicator -->
+        <div class="quiz-progress-card">
+            <div class="progress-info">
+                <span class="progress-label" id="progressText">Question 1 of {{ total_questions }}</span>
+                <span class="progress-percentage" id="progressPercent">10% Completed</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBarFill" style="width: 10%;"></div>
+            </div>
+        </div>
+
+        <!-- Question Pills Navigation Grid -->
+        <div class="question-pills-container">
+            <span class="pills-label">Question Map:</span>
+            <div class="question-pills" id="questionPills">
+                {% for q in questions %}
+                <button type="button" class="q-pill {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}">
+                    {{ loop.index }}
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <form id="quizForm" action="{{ url_for('submit') }}" method="POST">
+            <input type="hidden" name="category_id" value="{{ category.id }}">
+
+            <!-- Questions Container -->
+            <div class="questions-card-container">
+                {% for q in questions %}
+                {% set q_index = loop.index0 %}
+                <div class="question-step {% if loop.first %}active-step{% endif %}" id="questionStep{{ loop.index0 }}" data-step="{{ loop.index0 }}">
+                    <div class="question-header">
+                        <span class="question-badge">Question {{ loop.index }}</span>
+                        <h3 class="question-text">{{ q.question }}</h3>
+                    </div>
+
+                    <div class="options-grid">
+                        {% for option in q.options %}
+                        <label class="option-card" for="q_{{ q.id }}_opt_{{ loop.index0 }}">
+                            <input 
+                                type="radio" 
+                                name="question_{{ q.id }}" 
+                                id="q_{{ q.id }}_opt_{{ loop.index0 }}" 
+                                value="{{ option }}"
+                                class="option-radio"
+                                data-question-index="{{ q_index }}"
+                            >
+                            <span class="option-custom-radio"></span>
+                            <span class="option-text">{{ option }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Quiz Navigation Controls -->
+            <div class="quiz-controls-card">
+                <button type="button" class="btn btn-outline" id="prevBtn" disabled>
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                
+                <div class="controls-right">
+                    <button type="button" class="btn btn-primary" id="nextBtn">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                    <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                        <i class="fas fa-paper-plane"></i> Submit Quiz
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Confirmation Modal for Unanswered Questions -->
+<div class="modal-overlay" id="confirmModal" style="display: none;">
+    <div class="modal-card">
+        <div class="modal-header warning-header">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Incomplete Quiz Warning</h3>
+        </div>
+        <div class="modal-body">
+            <p id="modalMessage">You have unanswered questions remaining! Are you sure you want to submit now?</p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="cancelModalBtn">Review Questions</button>
+            <button type="button" class="btn btn-success" id="confirmSubmitBtn">Submit Anyway</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

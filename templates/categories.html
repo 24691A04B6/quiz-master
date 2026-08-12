@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}QuizMaster | Select Category{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Choose a Quiz Category</h1>
+        <p class="page-subtitle">Select your preferred topic below to test your expertise.</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="categories-grid">
+            {% for cat in categories %}
+            <div class="category-card category-card-lg">
+                <div class="category-card-header">
+                    <div class="category-icon-wrapper icon-lg">
+                        <i class="{{ cat.icon }}"></i>
+                    </div>
+                    <span class="badge badge-questions">
+                        <i class="fas fa-question-circle"></i> {{ cat.questions|length }} Questions
+                    </span>
+                </div>
+                <h2 class="category-card-title">{{ cat.name }}</h2>
+                <p class="category-card-description">{{ cat.description }}</p>
+                
+                <div class="category-card-meta">
+                    <span><i class="fas fa-clock"></i> ~10 Mins</span>
+                    <span><i class="fas fa-signal"></i> Beginner / Intermediate</span>
+                </div>
+
+                <div class="category-card-footer">
+                    <a href="{{ url_for('quiz', category_id=cat.id) }}" class="btn btn-primary btn-block">
+                        <i class="fas fa-play"></i> Start {{ cat.name }} Quiz
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

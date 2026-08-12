@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}QuizMaster | Quiz Results{% endblock %}
+
+{% block content %}
+<div class="result-wrapper">
+    <div class="container">
+        <div class="result-card">
+            <!-- Header Badge -->
+            <div class="result-header {% if result.is_passed %}passed-header{% else %}failed-header{% endif %}">
+                <div class="result-icon-bg">
+                    <i class="fas {% if result.is_passed %}fa-trophy{% else %}fa-sync-alt{% endif %}"></i>
+                </div>
+                <h1 class="result-title">
+                    {% if result.is_passed %}
+                        Congratulations! You Passed!
+                    {% else %}
+                        Keep Practicing! Don't Give Up!
+                    {% endif %}
+                </h1>
+                <p class="result-subtitle">
+                    You completed the <strong>{{ result.category_name }}</strong> Quiz.
+                </p>
+                <div class="status-pill {% if result.is_passed %}status-passed{% else %}status-failed{% endif %}">
+                    Status: {{ result.status }}
+                </div>
+            </div>
+
+            <!-- Score Circle & Gauge -->
+            <div class="score-summary-box">
+                <div class="score-circle">
+                    <span class="score-main">{{ result.score }} / {{ result.total }}</span>
+                    <span class="score-percentage">{{ result.percentage }}%</span>
+                </div>
+            </div>
+
+            <!-- Detailed Stat Cards Grid -->
+            <div class="stats-grid">
+                <div class="stat-card stat-total">
+                    <div class="stat-icon"><i class="fas fa-list-ol"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-value">{{ result.total }}</span>
+                        <span class="stat-name">Total Questions</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-correct">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-value">{{ result.correct }}</span>
+                        <span class="stat-name">Correct Answers</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-wrong">
+                    <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-value">{{ result.wrong }}</span>
+                        <span class="stat-name">Wrong Answers</span>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-unanswered">
+                    <div class="stat-icon"><i class="fas fa-minus-circle"></i></div>
+                    <div class="stat-content">
+                        <span class="stat-value">{{ result.unanswered }}</span>
+                        <span class="stat-name">Unanswered</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Breakdown Progress Bar -->
+            <div class="performance-bar-box">
+                <h4>Score Visualizer</h4>
+                <div class="multi-progress-bar">
+                    <div class="bar-segment bar-correct" style="width: {{ (result.correct / result.total * 100) }}%;" title="Correct: {{ result.correct }}"></div>
+                    <div class="bar-segment bar-wrong" style="width: {{ (result.wrong / result.total * 100) }}%;" title="Wrong: {{ result.wrong }}"></div>
+                    <div class="bar-segment bar-unanswered" style="width: {{ (result.unanswered / result.total * 100) }}%;" title="Unanswered: {{ result.unanswered }}"></div>
+                </div>
+                <div class="progress-legend">
+                    <span><i class="fas fa-square legend-correct"></i> Correct ({{ result.correct }})</span>
+                    <span><i class="fas fa-square legend-wrong"></i> Wrong ({{ result.wrong }})</span>
+                    <span><i class="fas fa-square legend-unanswered"></i> Unanswered ({{ result.unanswered }})</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons Grid -->
+            <div class="result-actions">
+                <a href="{{ url_for('review') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search"></i> Review Answers
+                </a>
+                <a href="{{ url_for('quiz', category_id=result.category_id) }}" class="btn btn-outline btn-lg">
+                    <i class="fas fa-redo"></i> Try Again
+                </a>
+                <a href="{{ url_for('categories') }}" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-th-list"></i> Choose Another Quiz
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-nav btn-lg">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

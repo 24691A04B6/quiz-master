@@ -1,0 +1,349 @@
+{
+  "categories": [
+    {
+      "id": "python",
+      "name": "Python Programming",
+      "description": "Test your Python programming concepts, syntax, data structures, and built-in functions.",
+      "icon": "fab fa-python",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Which keyword is used to define a function in Python?",
+          "options": ["function", "def", "fun", "define"],
+          "answer": "def"
+        },
+        {
+          "id": 2,
+          "question": "What is the correct output of type([]) in Python?",
+          "options": ["<class 'list'>", "<class 'array'>", "<class 'tuple'>", "<class 'dict'>"],
+          "answer": "<class 'list'>"
+        },
+        {
+          "id": 3,
+          "question": "Which method is used to add an item to the end of a Python list?",
+          "options": ["add()", "push()", "append()", "insert()"],
+          "answer": "append()"
+        },
+        {
+          "id": 4,
+          "question": "How do you start writing a comment in Python?",
+          "options": ["//", "/*", "#", "<!--"],
+          "answer": "#"
+        },
+        {
+          "id": 5,
+          "question": "Which operator is used for floor division in Python?",
+          "options": ["/", "//", "%", "**"],
+          "answer": "//"
+        },
+        {
+          "id": 6,
+          "question": "Which of the following data types is immutable in Python?",
+          "options": ["List", "Dictionary", "Set", "Tuple"],
+          "answer": "Tuple"
+        },
+        {
+          "id": 7,
+          "question": "What is the result of len('Python')?",
+          "options": ["5", "6", "7", "Error"],
+          "answer": "6"
+        },
+        {
+          "id": 8,
+          "question": "Which function is used to read input from the user in Python 3?",
+          "options": ["get_input()", "read()", "input()", "scan()"],
+          "answer": "input()"
+        },
+        {
+          "id": 9,
+          "question": "What will print(bool(0)) output?",
+          "options": ["True", "False", "None", "0"],
+          "answer": "False"
+        },
+        {
+          "id": 10,
+          "question": "Which keyword is used to handle exceptions in Python?",
+          "options": ["try / except", "try / catch", "do / catch", "error / handle"],
+          "answer": "try / except"
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java Programming",
+      "description": "Challenge your understanding of Object-Oriented Java syntax, classes, and principles.",
+      "icon": "fab fa-java",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Which keyword is used to inherit a class in Java?",
+          "options": ["implements", "extends", "inherits", "using"],
+          "answer": "extends"
+        },
+        {
+          "id": 2,
+          "question": "What is the size of an int data type in Java?",
+          "options": ["8 bits", "16 bits", "32 bits", "64 bits"],
+          "answer": "32 bits"
+        },
+        {
+          "id": 3,
+          "question": "Which method is the starting point for execution in a Java program?",
+          "options": ["start()", "init()", "main()", "run()"],
+          "answer": "main()"
+        },
+        {
+          "id": 4,
+          "question": "Which keyword makes a variable constant (read-only) in Java?",
+          "options": ["const", "final", "static", "immutable"],
+          "answer": "final"
+        },
+        {
+          "id": 5,
+          "question": "What is the default value of a boolean primitive variable in Java?",
+          "options": ["true", "false", "null", "0"],
+          "answer": "false"
+        },
+        {
+          "id": 6,
+          "question": "Which package is automatically imported into every Java program by default?",
+          "options": ["java.util", "java.io", "java.lang", "java.net"],
+          "answer": "java.lang"
+        },
+        {
+          "id": 7,
+          "question": "Which feature of OOP allows a method to have different implementations based on arguments?",
+          "options": ["Encapsulation", "Polymorphism", "Abstraction", "Inheritance"],
+          "answer": "Polymorphism"
+        },
+        {
+          "id": 8,
+          "question": "Which exception is thrown when dividing an integer by zero in Java?",
+          "options": ["NullPointerException", "ArithmeticException", "NumberFormatException", "IllegalArgumentException"],
+          "answer": "ArithmeticException"
+        },
+        {
+          "id": 9,
+          "question": "Which keyword is used to create a new instance of an object in Java?",
+          "options": ["alloc", "create", "new", "instantiate"],
+          "answer": "new"
+        },
+        {
+          "id": 10,
+          "question": "What does JVM stand for?",
+          "options": ["Java Virtual Machine", "Java Very Machine", "Joint Variable Manager", "Java Verified Model"],
+          "answer": "Java Virtual Machine"
+        }
+      ]
+    },
+    {
+      "id": "gk",
+      "name": "General Knowledge",
+      "description": "Test your awareness of world geography, history, science, and famous landmarks.",
+      "icon": "fas fa-globe",
+      "questions": [
+        {
+          "id": 1,
+          "question": "Which is the largest ocean on Earth?",
+          "options": ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+          "answer": "Pacific Ocean"
+        },
+        {
+          "id": 2,
+          "question": "Who painted the Mona Lisa?",
+          "options": ["Vincent van Gogh", "Leonardo da Vinci", "Pablo Picasso", "Claude Monet"],
+          "answer": "Leonardo da Vinci"
+        },
+        {
+          "id": 3,
+          "question": "Which planet is known as the Red Planet?",
+          "options": ["Venus", "Mars", "Jupiter", "Saturn"],
+          "answer": "Mars"
+        },
+        {
+          "id": 4,
+          "question": "What is the capital city of Japan?",
+          "options": ["Kyoto", "Osaka", "Tokyo", "Hiroshima"],
+          "answer": "Tokyo"
+        },
+        {
+          "id": 5,
+          "question": "Which chemical element has the symbol 'O'?",
+          "options": ["Gold", "Oxygen", "Osmium", "Silver"],
+          "answer": "Oxygen"
+        },
+        {
+          "id": 6,
+          "question": "What is the hardest natural substance on Earth?",
+          "options": ["Gold", "Iron", "Diamond", "Quartz"],
+          "answer": "Diamond"
+        },
+        {
+          "id": 7,
+          "question": "How many continents are there on Earth?",
+          "options": ["5", "6", "7", "8"],
+          "answer": "7"
+        },
+        {
+          "id": 8,
+          "question": "Who discovered Penicillin?",
+          "options": ["Alexander Fleming", "Marie Curie", "Louis Pasteur", "Isaac Newton"],
+          "answer": "Alexander Fleming"
+        },
+        {
+          "id": 9,
+          "question": "Which is the longest river in the world?",
+          "options": ["Amazon River", "Nile River", "Yangtze River", "Mississippi River"],
+          "answer": "Nile River"
+        },
+        {
+          "id": 10,
+          "question": "Which gas do plants absorb from the atmosphere during photosynthesis?",
+          "options": ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+          "answer": "Carbon Dioxide"
+        }
+      ]
+    },
+    {
+      "id": "aptitude",
+      "name": "Quantitative Aptitude",
+      "description": "Sharpen your mathematical problem-solving, ratios, percentages, and logic skills.",
+      "icon": "fas fa-calculator",
+      "questions": [
+        {
+          "id": 1,
+          "question": "What is 15% of 200?",
+          "options": ["20", "25", "30", "35"],
+          "answer": "30"
+        },
+        {
+          "id": 2,
+          "question": "If a train travels 120 km in 2 hours, what is its average speed?",
+          "options": ["50 km/h", "60 km/h", "70 km/h", "80 km/h"],
+          "answer": "60 km/h"
+        },
+        {
+          "id": 3,
+          "question": "What is the square root of 144?",
+          "options": ["10", "11", "12", "14"],
+          "answer": "12"
+        },
+        {
+          "id": 4,
+          "question": "If the ratio of two numbers is 3:5 and their sum is 80, what is the larger number?",
+          "options": ["30", "40", "50", "60"],
+          "answer": "50"
+        },
+        {
+          "id": 5,
+          "question": "A shopkeeper buys an item for $50 and sells it for $65. What is the profit percentage?",
+          "options": ["15%", "25%", "30%", "35%"],
+          "answer": "30%"
+        },
+        {
+          "id": 6,
+          "question": "What is the average of 10, 20, 30, 40, and 50?",
+          "options": ["25", "30", "35", "40"],
+          "answer": "30"
+        },
+        {
+          "id": 7,
+          "question": "What is the value of 2 to the power of 8 (2^8)?",
+          "options": ["128", "256", "512", "1024"],
+          "answer": "256"
+        },
+        {
+          "id": 8,
+          "question": "If 5 workers complete a job in 10 days, how many days will 10 workers take at the same speed?",
+          "options": ["2 days", "5 days", "10 days", "20 days"],
+          "answer": "5 days"
+        },
+        {
+          "id": 9,
+          "question": "What is the least common multiple (LCM) of 4 and 6?",
+          "options": ["12", "24", "18", "8"],
+          "answer": "12"
+        },
+        {
+          "id": 10,
+          "question": "Simplify: 4 + 4 * 4 - 4 / 4",
+          "options": ["15", "19", "7", "16"],
+          "answer": "19"
+        }
+      ]
+    },
+    {
+      "id": "html_css",
+      "name": "HTML & CSS",
+      "description": "Assess your skills in modern web structure, styling, layout, and responsive design.",
+      "icon": "fab fa-html5",
+      "questions": [
+        {
+          "id": 1,
+          "question": "What does HTML stand for?",
+          "options": [
+            "Hyper Text Markup Language",
+            "High Text Machine Language",
+            "Hyperlink Text Mark Language",
+            "Home Tool Markup Language"
+          ],
+          "answer": "Hyper Text Markup Language"
+        },
+        {
+          "id": 2,
+          "question": "Which HTML element is used for the highest level heading?",
+          "options": ["<h6>", "<head>", "<h1>", "<heading>"],
+          "answer": "<h1>"
+        },
+        {
+          "id": 3,
+          "question": "Which CSS property is used to change the background color of an element?",
+          "options": ["color", "background-color", "bgcolor", "canvas-color"],
+          "answer": "background-color"
+        },
+        {
+          "id": 4,
+          "question": "Which HTML tag is used to define an internal style sheet?",
+          "options": ["<script>", "<css>", "<style>", "<link>"],
+          "answer": "<style>"
+        },
+        {
+          "id": 5,
+          "question": "How do you select an element with id='main' in CSS?",
+          "options": [".main", "#main", "*main", "id(main)"],
+          "answer": "#main"
+        },
+        {
+          "id": 6,
+          "question": "Which CSS property controls the text size?",
+          "options": ["font-size", "text-style", "font-height", "text-size"],
+          "answer": "font-size"
+        },
+        {
+          "id": 7,
+          "question": "Which attribute is used in HTML to specify an alternate text for an image?",
+          "options": ["title", "src", "alt", "description"],
+          "answer": "alt"
+        },
+        {
+          "id": 8,
+          "question": "What is the default value of the display property for a <div> tag?",
+          "options": ["inline", "block", "flex", "grid"],
+          "answer": "block"
+        },
+        {
+          "id": 9,
+          "question": "Which CSS flexbox property aligns items along the main axis?",
+          "options": ["align-items", "justify-content", "align-content", "flex-direction"],
+          "answer": "justify-content"
+        },
+        {
+          "id": 10,
+          "question": "Which CSS unit is relative to the font-size of the root element?",
+          "options": ["em", "rem", "px", "%"],
+          "answer": "rem"
+        }
+      ]
+    }
+  ]
+}

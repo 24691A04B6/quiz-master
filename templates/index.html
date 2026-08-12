@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}QuizMaster | Home - Test & Expand Your Skills{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-sparkles"></i> Interactive Mini Project</span>
+            <h1 class="hero-title">Elevate Your Skills With <span class="gradient-text">Interactive Quizzes</span></h1>
+            <p class="hero-description">
+                Challenge yourself with curated questions in programming, web development, general knowledge, and quantitative aptitude. Practice, track your score, and review your detailed answers.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('categories') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-play"></i> Start Quiz Now
+                </a>
+                <a href="#featured-categories" class="btn btn-outline btn-lg">
+                    <i class="fas fa-th-list"></i> Explore Categories
+                </a>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Questions</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Free & Instant</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-graphic">
+            <div class="hero-card-stack">
+                <div class="floating-card card-1">
+                    <i class="fab fa-python card-icon python-color"></i>
+                    <div>
+                        <h4>Python Quiz</h4>
+                        <p>10 Questions</p>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-check-circle card-icon success-color"></i>
+                    <div>
+                        <h4>Score: 90%</h4>
+                        <p>Status: PASSED</p>
+                    </div>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fab fa-html5 card-icon html-color"></i>
+                    <div>
+                        <h4>HTML & CSS</h4>
+                        <p>Web Fundamentals</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Categories Section -->
+<section id="featured-categories" class="section featured-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Pick Your Topic</span>
+            <h2 class="section-title">Explore Quiz Categories</h2>
+            <p class="section-description">Select a topic below to begin testing your knowledge immediately.</p>
+        </div>
+
+        <div class="categories-grid">
+            {% for cat in categories %}
+            <div class="category-card">
+                <div class="category-card-header">
+                    <div class="category-icon-wrapper">
+                        <i class="{{ cat.icon }}"></i>
+                    </div>
+                    <span class="badge badge-questions">
+                        <i class="fas fa-question-circle"></i> {{ cat.questions|length }} Questions
+                    </span>
+                </div>
+                <h3 class="category-card-title">{{ cat.name }}</h3>
+                <p class="category-card-description">{{ cat.description }}</p>
+                <div class="category-card-footer">
+                    <a href="{{ url_for('quiz', category_id=cat.id) }}" class="btn btn-card">
+                        Start Quiz <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Highlight Section -->
+<section class="section features-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Why QuizMaster?</span>
+            <h2 class="section-title">Features Designed For Learners</h2>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Instant Score & Percentage</h3>
+                <p>Submit your answers and get immediate results complete with pass/fail evaluation and score percentages.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-search"></i></div>
+                <h3>Detailed Answer Review</h3>
+                <p>Review every question post-quiz to see your selected choices side-by-side with the correct answers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-stopwatch"></i></div>
+                <h3>Question Timer & Progress</h3>
+                <p>Stay focused with built-in progress bars and timer count-ups to help you pace yourself during quizzes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-database"></i></div>
+                <h3>Zero Database Maintenance</h3>
+                <p>Uses lightweight JSON data storage, making it completely easy to add or customize new quiz questions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
